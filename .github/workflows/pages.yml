@@ -33,7 +33,7 @@ jobs:
       - name: Package public website assets only
         run: |
           mkdir -p _site
-          cp -- *.html *.css *.js *.svg *.png robots.txt .nojekyll *LICENSE.txt *NOTICE.txt _site/
+          cp -- *.html *.css *.js *.svg *.png benchmark-syntax.json robots.txt .nojekyll *LICENSE.txt *NOTICE.txt _site/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

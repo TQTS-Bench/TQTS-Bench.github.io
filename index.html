@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="experiment.css">
+  <script src="lottie-light-5.13.0.js" defer></script>
+  <script src="benchmark-syntax.js" defer></script>
   <script src="home.js" defer></script>
 </head>
 <body class="home-page">
@@ -30,6 +32,8 @@
 <main>
 <section class="hero" aria-labelledby="page-title">
   <div class="container">
+    <div class="hero-intro">
+      <div class="hero-copy">
     <h1 id="page-title">TQTS<span>-Bench</span></h1>
     <p class="subtitle">A Multi-Syntax Benchmark for<br class="desktop-break"> Text-to-Query over Time-Series Databases</p>
     <div class="resource-buttons">
@@ -38,6 +42,31 @@
       <a class="button" href="https://anonymous.4open.science/r/TQTS-Bench-00CD" target="_blank" rel="noopener noreferrer"><img src="github.svg" alt="" width="17" height="17">Code</a>
       <a class="button" href="https://huggingface.co/datasets/TQTS-Bench/TQTS-Bench" target="_blank" rel="noopener noreferrer"><img src="huggingface.svg" alt="" width="17" height="17">Data</a>
       <a class="button" href="submit.html"><img src="send.svg" alt="" width="17" height="17">Submit</a>
+    </div>
+      </div>
+      <figure class="syntax-demo">
+        <p class="syntax-question">“What was the average CPU usage over the last hour?”</p>
+        <div class="syntax-paths">
+          <div class="syntax-motion" aria-hidden="true"></div>
+          <ul class="syntax-examples" aria-label="Illustrative time-series queries">
+            <li><span>PromQL</span><code>avg_over_time(cpu_usage[1h])</code></li>
+            <li><span>Flux</span><code>… |> range(start: -1h) |> mean()</code></li>
+            <li><span>SQL</span><code>SELECT AVG(cpu_usage) …</code></li>
+          </ul>
+        </div>
+        <figcaption>
+          <svg class="syntax-person" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <circle cx="17" cy="17" r="17" fill="#eae7fa"/>
+            <path d="M7 32v-1a10 10 0 0 1 20 0v1" fill="#7566b0"/>
+            <path d="M9 15a8 8 0 0 1 16 0v3a8 8 0 0 1-16 0z" fill="#f4c4a5"/>
+            <path d="M9 16v-2a8 8 0 0 1 16 0v3l-3-3c-2 1-6 1-9-1z" fill="#473450"/>
+            <path d="m12.5 17.5 2.4-.7m4.2 0 2.4.7M15 23c1.2-1.7 2.8-1.7 4 0" fill="none" stroke="#473450" stroke-width="1.15" stroke-linecap="round"/>
+            <path d="M14 19.5h.1m5.8 0h.1" stroke="#473450" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <p class="syntax-thought">How do I write this for each database?</p>
+          <button class="syntax-playback" type="button" aria-label="Pause animation" hidden>Ⅱ</button>
+        </figcaption>
+      </figure>
     </div>
     <dl class="facts" aria-label="Benchmark at a glance">
       <div class="fact-pairs"><dt><span class="fact-icon" aria-hidden="true"></span>QA pairs</dt><dd>6,125</dd></div>
