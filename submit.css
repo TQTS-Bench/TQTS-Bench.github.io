@@ -5,6 +5,7 @@
   padding: clamp(17px, 3vw, 24px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--group-shadow);
 }
 
 .submission-content section + section { margin-top: 12px; }
