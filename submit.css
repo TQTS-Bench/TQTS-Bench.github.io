@@ -1,17 +1,25 @@
-/* Submission content uses the shared leaderboard page heading. */
-.submission-content { max-width:860px; padding-top:48px; }
-.submission-content section { margin-bottom:38px; }
-.submission-content h2 { display:flex; align-items:center; gap:12px; font-size:24px; line-height:1.35; margin:0 0 16px; }
-.submission-content p { margin:12px 0; }
-.submission-content code { font-size:.9em; overflow-wrap:anywhere; }
-.submission-note { padding:18px 20px; border-left:3px solid var(--accent); background:var(--soft); }
-.submission-files { margin:0; }
-.submission-files div { display:grid; grid-template-columns:170px minmax(0,1fr); gap:24px; padding:16px 0; border-bottom:1px solid var(--line); }
-.submission-files dt { font-weight:700; color:var(--accent); }
-.submission-files dd { margin:0; }
-.submission-content details { margin-top:24px; padding:16px 20px; border:1px solid var(--line); border-radius:5px; }
-.submission-content summary { cursor:pointer; font-weight:600; }
-.submission-content pre { overflow-x:auto; padding:16px; background:var(--soft); line-height:1.65; }
-.submission-content li { margin-bottom:12px; padding-left:4px; }
-.submission-content ul { padding-left:22px; }
-@media(max-width:640px) { .submission-content { padding-top:32px; } .submission-files div { grid-template-columns:1fr; gap:6px; } .submission-content h2 { font-size:22px; } .submission-content details { padding:14px; } }
+.submission-content { padding-top: clamp(34px, 5vw, 56px); }
+.submission-content .page-title { margin-bottom: 25px; }
+
+.submission-content section {
+  padding: clamp(17px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.submission-content section + section { margin-top: 12px; }
+
+.submission-content h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.submission-content h2 img { flex: none; }
+.submission-content p + p, .submission-content li + li { margin-top: 8px; }
+.submission-content ul { margin: 0; padding-left: 21px; }
+.submission-content ul + p { margin-top: 10px; }
