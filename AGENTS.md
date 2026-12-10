@@ -8,5 +8,5 @@
 - Keep index.html as the research homepage; leaderboard.html as the two-tab leaderboard; submit.html as submission guidance.
 - Verified scores come from results.js and the accompanying manuscript. Do not replace them with scraped estimates. Keep the static table in leaderboard.html consistent with results.js.
 - Auto-collected contains evidence-linked papers only. Do not infer benchmark usage from general topical similarity, and do not extract or rank paper-reported scores. Exclude the benchmark's own paper and author metadata. A failed or incomplete scan must not advance lastSuccessfulSync.
-- Keep daily collection independent from publication. Pages publication uses its own workflow, including after a completed daily collection run. Only public website assets belong in the Pages artifact.
+- Keep scheduled collection independent from publication. Pages publication uses its own workflow, including after a completed collection run. Only public website assets belong in the Pages artifact.
 - Check desktop/mobile layouts with the browser, local asset links, keyboard tab behavior, and collector regression tests after relevant changes.

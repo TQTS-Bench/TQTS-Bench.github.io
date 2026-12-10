@@ -36,7 +36,7 @@ New behavior
   Negative evidence checks are cached for seven days; changed versions are checked immediately.
   Complete scans record lastSuccessfulSync. Failures preserve confirmed records and the previous
   successful timestamp, expose failure status, and fail the scheduled job visibly.
-  Daily schedule: 01:17 UTC (09:17 China time). The updated collection workflow is included in the approved publication.
+  Collection runs every Monday at 01:17 UTC (09:17 China time).
   First live scan checked 12 candidate papers and confirmed 0 benchmark-linked papers.
 
 Coverage limits
@@ -51,7 +51,7 @@ Checks
   The static HTML table is validated against results.js during this round.
 
 Publication
-  Owner approval received on 2026-11-25. pages.yml publishes website assets separately from daily collection.
+  Owner approval received on 2026-11-25. pages.yml publishes website assets separately from scheduled collection.
   Restore the exact approved visual version using tag approved-design-2026-11-25 (709bb9d).
   Do not publish this README, AGENTS.md, tests, Python code, or Git metadata as website artifacts.
 

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="experiment.css">
+  <script src="home.js" defer></script>
 </head>
 <body class="home-page">
 <a class="skip-link" href="#overview">Skip to abstract</a>
@@ -33,9 +34,9 @@
     <p class="subtitle">A Multi-Syntax Benchmark for<br class="desktop-break"> Text-to-Query over Time-Series Databases</p>
     <div class="resource-buttons">
       <a class="button primary" href="leaderboard.html"><img src="trophy.svg" alt="" width="17" height="17">Leaderboard</a>
-      <a class="button" href="https://arxiv.org/abs/2609.34783" target="_blank" rel="noopener noreferrer"><img src="file-text.svg" alt="" width="17" height="17">Paper</a>
+      <a class="button" href="https://arxiv.org/abs/2609.34783" target="_blank" rel="noopener noreferrer"><img src="arxiv.svg" alt="" width="17" height="17">Paper</a>
       <a class="button" href="https://anonymous.4open.science/r/TQTS-Bench-00CD" target="_blank" rel="noopener noreferrer"><img src="github.svg" alt="" width="17" height="17">Code</a>
-      <a class="button" href="https://huggingface.co/datasets/TQTS-Bench/TQTS-Bench" target="_blank" rel="noopener noreferrer"><img src="database.svg" alt="" width="17" height="17">Data</a>
+      <a class="button" href="https://huggingface.co/datasets/TQTS-Bench/TQTS-Bench" target="_blank" rel="noopener noreferrer"><img src="huggingface.svg" alt="" width="17" height="17">Data</a>
       <a class="button" href="submit.html"><img src="send.svg" alt="" width="17" height="17">Submit</a>
     </div>
     <dl class="facts" aria-label="Benchmark at a glance">
@@ -46,6 +47,14 @@
     </dl>
   </div>
 </section>
+<div class="home-content">
+  <nav class="chapter-nav container" aria-label="On this page">
+    <a href="#overview" aria-current="location">Abstract</a>
+    <a href="#supported-tsdbs">Supported TSDBs</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#experiment">Experiment</a>
+  </nav>
+  <div class="home-sections">
 <section class="section" id="overview" tabindex="-1">
   <div class="container">
     <div class="section-intro">
@@ -55,10 +64,12 @@
         <p>Extensive evaluations of advanced LLMs and state-of-the-art text-to-query methods reveal challenges in querying TSDBs. Even the best-performing model evaluated, Claude-Opus-5, achieves only 48.98% execution accuracy, while humans reach 87.34%. Error analysis reveals that this performance gap mainly stems from the heterogeneous query syntaxes across different TSDBs, misinterpretation of time-specific intents, and incorrect schema linking. These findings highlight new opportunities to narrow the gap between current LLM capabilities and the requirements of TSDB queries in real-world applications. The benchmark is available at: <a href="https://anonymous.4open.science/r/TQTS-Bench-00CD" target="_blank" rel="noopener noreferrer">https://anonymous.4open.science/r/TQTS-Bench-00CD</a>.</p>
       </div>
     </div>
-    <a class="figure-link" href="figure-1.png" target="_blank" rel="noopener noreferrer" aria-label="View the benchmark overview at full size"><img class="research-figure" src="figure-1.png" width="2400" height="970" alt="Relational and time-series databases differ in query syntaxes, application domains, and time-specific query intents." loading="lazy"></a>
+    <button class="figure-trigger" type="button" aria-haspopup="dialog" aria-label="Enlarge the benchmark overview">
+      <img class="research-figure" src="figure-1.png" width="2400" height="970" alt="Relational and time-series databases differ in query syntaxes, application domains, and time-specific query intents." loading="lazy">
+    </button>
   </div>
 </section>
-<section class="section" id="supported-tsdbs">
+<section class="section" id="supported-tsdbs" tabindex="-1">
   <div class="container">
     <div class="section-intro">
       <h2>Supported TSDBs</h2>
@@ -90,20 +101,22 @@
     </div>
   </div>
 </section>
-<section class="section" id="pipeline">
+<section class="section" id="pipeline" tabindex="-1">
   <div class="container">
     <div class="section-intro">
       <h2>Pipeline</h2>
       <div class="prose"><p>The construction of TQTS-Bench consists of two main steps: TSDB construction and QA construction and verification. The TSDB construction step collects and curates 97 high-quality TSDBs, and the QA construction and verification step constructs 6,125 QA pairs with a human-centric AI-assisted workflow.</p></div>
     </div>
-    <a class="figure-link" href="pipeline.png" target="_blank" rel="noopener noreferrer" aria-label="View the construction pipeline at full size"><img class="research-figure" src="pipeline.png" width="2835" height="1171" loading="lazy" alt="Pipeline: select TSDB systems, collect 427 datasets and 1,405 seed QAs, curate 97 databases, identify nine intents, construct QA pairs with human-AI collaboration, and verify 6,125 pairs through independent review and adjudication."></a>
+    <button class="figure-trigger" type="button" aria-haspopup="dialog" aria-label="Enlarge the construction pipeline">
+      <img class="research-figure" src="pipeline.png" width="2835" height="1171" loading="lazy" alt="Pipeline: select TSDB systems, collect 427 datasets and 1,405 seed QAs, curate 97 databases, identify nine intents, construct QA pairs with human-AI collaboration, and verify 6,125 pairs through independent review and adjudication.">
+    </button>
     <div class="pipeline-copy">
       <div><h3>TSDB construction</h3><p>We gather publicly available datasets from multiple real-world sources, including official websites, hosting platforms that export data from specific TSDBs, and datasets documented as being collected or stored using TSDBs. We manually inspect the candidate datasets based on data authenticity and schema complexity, and finally select 97 representative source datasets.</p></div>
       <div><h3>QA construction and verification</h3><p>Two annotators independently hand-write queries based on the question, schema, and provided TSDB context. If both annotators obtain results consistent with the unverified answer and both determine that the question is answerable on the target TSDB, the QA pair is accepted as verified. Otherwise, the case is escalated to an adjudicator.</p></div>
     </div>
   </div>
 </section>
-<section class="section experiment" id="experiment" aria-labelledby="experiment-title">
+<section class="section experiment" id="experiment" tabindex="-1" aria-labelledby="experiment-title">
   <div class="container">
     <div class="section-intro">
       <h2 id="experiment-title">Experiment</h2>
@@ -189,7 +202,17 @@
     </div>
   </div>
 </section>
+  </div>
+</div>
 </main>
+<dialog class="figure-viewer" aria-label="Enlarged figure">
+  <button class="figure-viewer-close" type="button" autofocus>Close</button>
+  <div class="figure-viewport">
+    <button class="figure-viewer-image" type="button" aria-label="Restore the figure to its original size">
+      <img class="research-figure" src="figure-1.png" alt="" loading="lazy" draggable="false">
+    </button>
+  </div>
+</dialog>
 <footer class="site-footer container">
   <a class="site-brand" href="index.html">TQTS-Bench</a>
   <a href="submit.html">Submit a result</a>

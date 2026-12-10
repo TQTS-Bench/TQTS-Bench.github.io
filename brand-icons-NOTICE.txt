@@ -1,5 +1,6 @@
 GitHub icon: Font Awesome Free 6, https://fontawesome.com/ (CC BY 4.0).
 Source: https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/brands/github.svg
 Hugging Face logo: https://huggingface.co/front/assets/huggingface_logo-noborder.svg
+arXiv icon: Simple Icons (CC0 1.0), https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/arxiv.svg
 Brand marks belong to their respective owners.
 Colored trophy, file-text, and send variants retain the Tabler geometry; see tabler-icons-LICENSE.txt.
