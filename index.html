@@ -1,43 +1,114 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="color-scheme" content="light"><link rel="icon" href="database.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261125-buttons">
-<title>TQTS-Bench | A Multi-Syntax Benchmark</title><meta name="description" content="A multi-syntax benchmark for text-to-query over time-series databases: 6,125 QA pairs, 97 databases, and 23 query syntaxes."><link rel="stylesheet" href="experiment.css?v=20261125-human"></head><body>
-<a class="skip-link" href="#overview">Skip to abstract</a><header class="hero" id="top"><div class="hero-copy container"><h1><span class="brand-tqts">TQTS</span><span class="brand-bench">-Bench</span></h1><p class="subtitle">A Multi-Syntax Benchmark for<br>Text-to-Query over Time-Series Databases</p><div class="resource-buttons"><a class="button primary" href="leaderboard.html"><img src="trophy-color.svg" class="icon" alt="" width="19" height="19">Leaderboard</a><button class="button paper-disabled" disabled aria-label="Paper unavailable during anonymous review"><img src="file-text-color.svg" class="icon" alt="" width="19" height="19">Paper</button><a class="button" href="https://anonymous.4open.science/r/TQTS-Bench-00CD" target="_blank" rel="noopener noreferrer"><img src="github.svg" class="icon" alt="" width="19" height="19">Code</a><a class="button" href="https://huggingface.co/datasets/TQTS-Bench/TQTS-Bench" target="_blank" rel="noopener noreferrer"><img src="huggingface.svg" class="icon" alt="" width="19" height="19">Data</a><a class="button" href="submit.html"><img src="send-color.svg" class="icon" alt="" width="19" height="19">Submit</a></div></div></header><main>
-<section class="section" id="overview"><div class="container"><h2>Abstract</h2>
-<div class="prose"><p>Large language models (LLMs) have significantly advanced natural language querying over relational databases, yet their ability to query time-series databases (TSDBs) remains largely unassessed. Existing benchmarks fail to adequately capture the non-unified query syntaxes, diverse application domains, and unique time-specific query intents inherent to TSDBs. To address this gap, we introduce TQTS-Bench, a multi-syntax benchmark for evaluating text-to-query capabilities over TSDBs. TQTS-Bench contains 6,125 high-quality question–answering (QA) pairs spanning 97 TSDBs, 23 distinct query syntaxes, 22 application domains, and 4 types of time-specific query intents. It is constructed through a human-centric AI-assisted workflow, where all QA pairs are carefully reviewed and revised by domain experts to ensure quality and correctness. Extensive evaluations of advanced LLMs and state-of-the-art text-to-query methods reveal challenges in querying TSDBs. Even the best-performing model evaluated, Claude-Opus-5, achieves only 48.98% execution accuracy, while humans reach 87.34%. Error analysis reveals that this performance gap mainly stems from the heterogeneous query syntaxes across different TSDBs, misinterpretation of time-specific intents, and incorrect schema linking. These findings highlight new opportunities to narrow the gap between current LLM capabilities and the requirements of TSDB queries in real-world applications. The benchmark is available at: <a href="https://anonymous.4open.science/r/TQTS-Bench-00CD" target="_blank" rel="noopener noreferrer">https://anonymous.4open.science/r/TQTS-Bench-00CD</a>.</p></div>
-<dl class="facts"><div><dd>6,125</dd><dt>QA pairs</dt></div><div><dd>97</dd><dt>Time-series databases</dt></div><div><dd>23</dd><dt>Query syntaxes</dt></div><div><dd>22</dd><dt>Application domains</dt></div></dl>
-<a class="figure-link" href="figure-1.png" target="_blank" rel="noopener noreferrer" aria-label="View the benchmark overview at full size"><img class="research-figure" src="figure-1.png" width="2400" height="970" alt="Relational and time-series databases differ in query syntaxes, application domains, and time-specific query intents." loading="lazy"></a></div></section>
-<section class="section section-alt" id="supported-tsdbs"><div class="container"><h2>Supported TSDBs</h2><div class="prose"><p>TQTS-Bench brings together 23 representative TSDB management systems, selected for their popularity and accessibility. We collect real-world datasets from diverse application scenarios, inspect their authenticity and schema complexity, and select 97 representative datasets to deploy in their corresponding systems.</p></div><div class="honeycomb" aria-label="Supported time-series database systems"><a class="hex" href="https://www.influxdata.com/" target="_blank" rel="noopener noreferrer" aria-label="InfluxDB 2 / 3 official website or documentation, 17 TSDBs"><span class="hex-face"><img src="influxdb.png" alt="" width="50" height="50" loading="lazy"><span>InfluxDB 2 / 3</span></span></a>
-<a class="hex" href="https://prometheus.io/" target="_blank" rel="noopener noreferrer" aria-label="Prometheus official website or documentation, 13 TSDBs"><span class="hex-face"><img src="prometheus.png" alt="" width="50" height="50" loading="lazy"><span>Prometheus</span></span></a>
-<a class="hex" href="https://www.timescale.com/" target="_blank" rel="noopener noreferrer" aria-label="TimescaleDB official website or documentation, 8 TSDBs"><span class="hex-face"><img src="timescaledb.png" alt="" width="50" height="50" loading="lazy"><span>TimescaleDB</span></span></a>
-<a class="hex" href="https://www.dolphindb.com/" target="_blank" rel="noopener noreferrer" aria-label="DolphinDB official website or documentation, 5 TSDBs"><span class="hex-face"><img src="dolphindb.png" alt="" width="50" height="50" loading="lazy"><span>DolphinDB</span></span></a>
-<a class="hex" href="https://druid.apache.org/" target="_blank" rel="noopener noreferrer" aria-label="Apache Druid official website or documentation, 4 TSDBs"><span class="hex-face"><img src="druid.png" alt="" width="50" height="50" loading="lazy"><span>Apache Druid</span></span></a>
-<a class="hex" href="https://questdb.com/" target="_blank" rel="noopener noreferrer" aria-label="QuestDB official website or documentation, 5 TSDBs"><span class="hex-face"><img src="questdb.png" alt="" width="50" height="50" loading="lazy"><span>QuestDB</span></span></a>
-<a class="hex" href="https://tdengine.com/" target="_blank" rel="noopener noreferrer" aria-label="TDengine official website or documentation, 4 TSDBs"><span class="hex-face"><img src="tdengine.png" alt="" width="50" height="50" loading="lazy"><span>TDengine</span></span></a>
-<a class="hex" href="https://iotdb.apache.org/" target="_blank" rel="noopener noreferrer" aria-label="Apache IoTDB official website or documentation, 4 TSDBs"><span class="hex-face"><img src="iotdb.png" alt="" width="50" height="50" loading="lazy"><span>Apache IoTDB</span></span></a>
-<a class="hex" href="https://victoriametrics.com/" target="_blank" rel="noopener noreferrer" aria-label="VictoriaMetrics official website or documentation, 3 TSDBs"><span class="hex-face"><img src="victoriametrics.png" alt="" width="50" height="50" loading="lazy"><span>VictoriaMetrics</span></span></a>
-<a class="hex" href="https://basekick.net/" target="_blank" rel="noopener noreferrer" aria-label="Arc official website or documentation, 2 TSDBs"><span class="hex-face"><img src="arc.svg" alt="" width="50" height="50" loading="lazy"><span>Arc</span></span></a>
-<a class="hex" href="https://griddb.net/en/" target="_blank" rel="noopener noreferrer" aria-label="GridDB official website or documentation, 4 TSDBs"><span class="hex-face"><img src="griddb.png" alt="" width="50" height="50" loading="lazy"><span>GridDB</span></span></a>
-<a class="hex" href="https://m3db.io/" target="_blank" rel="noopener noreferrer" aria-label="M3DB official website or documentation, 1 TSDB"><span class="hex-face"><img src="m3db.png" alt="" width="50" height="50" loading="lazy"><span>M3DB</span></span></a>
-<a class="hex" href="https://cratedb.com/" target="_blank" rel="noopener noreferrer" aria-label="CrateDB official website or documentation, 4 TSDBs"><span class="hex-face"><img src="cratedb.png" alt="" width="50" height="50" loading="lazy"><span>CrateDB</span></span></a>
-<a class="hex" href="https://www.cnosdb.com/" target="_blank" rel="noopener noreferrer" aria-label="CnosDB official website or documentation, 3 TSDBs"><span class="hex-face"><img src="cnosdb.png" alt="" width="50" height="50" loading="lazy"><span>CnosDB</span></span></a>
-<a class="hex" href="https://arcadedb.com/" target="_blank" rel="noopener noreferrer" aria-label="ArcadeDB official website or documentation, 1 TSDB"><span class="hex-face"><img src="arcadedb.png" alt="" width="50" height="50" loading="lazy"><span>ArcadeDB</span></span></a>
-<a class="hex" href="https://greptime.com/" target="_blank" rel="noopener noreferrer" aria-label="GreptimeDB official website or documentation, 1 TSDB"><span class="hex-face"><img src="greptimedb.png" alt="" width="50" height="50" loading="lazy"><span>GreptimeDB</span></span></a>
-<a class="hex" href="https://www.ibm.com/docs/en/db2-event-store/2.0.0" target="_blank" rel="noopener noreferrer" aria-label="IBM Db2 Event Store official website or documentation, 4 TSDBs"><span class="hex-face"><img src="ibm.png" alt="" width="50" height="50" loading="lazy"><span>IBM Db2 Event Store</span></span></a>
-<a class="hex" href="https://docs.riak.com/riak/ts/1.5.2/" target="_blank" rel="noopener noreferrer" aria-label="Riak TS official website or documentation, 2 TSDBs"><span class="hex-face"><img src="riak.png" alt="" width="50" height="50" loading="lazy"><span>Riak TS</span></span></a>
-<a class="hex" href="https://bangdb.com/" target="_blank" rel="noopener noreferrer" aria-label="BangDB official website or documentation, 3 TSDBs"><span class="hex-face"><img src="bangdb.png" alt="" width="50" height="50" loading="lazy"><span>BangDB</span></span></a>
-<a class="hex" href="https://www.machbase.com/" target="_blank" rel="noopener noreferrer" aria-label="Machbase Neo official website or documentation, 5 TSDBs"><span class="hex-face"><img src="machbase.png" alt="" width="50" height="50" loading="lazy"><span>Machbase Neo</span></span></a>
-<a class="hex" href="https://github.com/4paradigm/OpenMLDB" target="_blank" rel="noopener noreferrer" aria-label="OpenMLDB official website or documentation, 3 TSDBs"><span class="hex-face"><img src="openmldb.png" alt="" width="50" height="50" loading="lazy"><span>OpenMLDB</span></span></a>
-<a class="hex" href="https://opengemini.github.io/" target="_blank" rel="noopener noreferrer" aria-label="openGemini official website or documentation, 1 TSDB"><span class="hex-face"><img src="opengemini.png" alt="" width="50" height="50" loading="lazy"><span>openGemini</span></span></a></div></div></section>
-<section class="section" id="pipeline"><div class="container"><h2>Pipeline</h2><div class="prose"><p>The construction of TQTS-Bench consists of two main steps: TSDB construction and QA construction and verification. The TSDB construction step collects and curates 97 high-quality TSDBs, and the QA construction and verification step constructs 6,125 QA pairs with a human-centric AI-assisted workflow.</p></div>
-<a class="figure-link" href="pipeline.png" target="_blank" rel="noopener noreferrer" aria-label="View the construction pipeline at full size"><img class="research-figure" src="pipeline.png" width="2835" height="1171" loading="lazy" alt="Pipeline: select TSDB systems, collect 427 datasets and 1,405 seed QAs, curate 97 databases, identify nine intents, construct QA pairs with human-AI collaboration, and verify 6,125 pairs through independent review and adjudication."></a>
-<div class="pipeline-copy"><div><h3>TSDB construction</h3><p>We gather publicly available datasets from multiple real-world sources, including official websites, hosting platforms that export data from specific TSDBs, and datasets documented as being collected or stored using TSDBs. We manually inspect the candidate datasets based on data authenticity and schema complexity, and finally select 97 representative source datasets.</p></div><div><h3>QA construction and verification</h3><p>Two annotators independently hand-write queries based on the question, schema, and provided TSDB context. If both annotators obtain results consistent with the unverified answer and both determine that the question is answerable on the target TSDB, the QA pair is accepted as verified. Otherwise, the case is escalated to an adjudicator.</p></div></div></div></section>
-<section class="section section-alt experiment" id="experiment" aria-labelledby="experiment-title">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A multi-syntax benchmark for text-to-query over time-series databases: 6,125 QA pairs, 97 databases, and 23 query syntaxes.">
+  <title>TQTS-Bench | A Multi-Syntax Benchmark</title>
+  <link rel="icon" href="database.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="experiment.css?v=20261210">
+</head>
+<body id="top">
+<a class="skip-link" href="#overview">Skip to abstract</a>
+<header class="site-header">
+  <div class="site-bar container">
+    <a class="site-brand" href="#top"><span class="site-icon"><img src="database.svg" alt="" width="17" height="17"></span>TQTS-Bench</a>
+    <nav class="site-nav" aria-label="On this page">
+      <a href="#overview">Abstract</a>
+      <a href="#supported-tsdbs">Databases</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#experiment">Experiment</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="page-title">
   <div class="container">
-    <h2 id="experiment-title">Experiment</h2>
-    <p class="experiment-intro">Execution Accuracy (EX) measures whether a generated query produces the expected answer.</p>
+    <h1 id="page-title">TQTS-Bench</h1>
+    <p class="subtitle">A Multi-Syntax Benchmark for<br class="desktop-break"> Text-to-Query over Time-Series Databases</p>
+    <div class="resource-buttons">
+      <a class="button primary" href="leaderboard.html"><img src="trophy.svg" alt="" width="17" height="17">Leaderboard</a>
+      <a class="button" href="https://arxiv.org/abs/2609.34783" target="_blank" rel="noopener noreferrer"><img src="file-text.svg" alt="" width="17" height="17">Paper</a>
+      <a class="button" href="https://anonymous.4open.science/r/TQTS-Bench-00CD" target="_blank" rel="noopener noreferrer"><img src="github.svg" alt="" width="17" height="17">Code</a>
+      <a class="button" href="https://huggingface.co/datasets/TQTS-Bench/TQTS-Bench" target="_blank" rel="noopener noreferrer"><img src="database.svg" alt="" width="17" height="17">Data</a>
+      <a class="button" href="submit.html"><img src="send.svg" alt="" width="17" height="17">Submit</a>
+    </div>
+    <dl class="facts" aria-label="Benchmark at a glance">
+      <div><dt>QA pairs</dt><dd>6,125</dd></div>
+      <div><dt>Time-series databases</dt><dd>97</dd></div>
+      <div><dt>Query syntaxes</dt><dd>23</dd></div>
+      <div><dt>Application domains</dt><dd>22</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="section" id="overview" tabindex="-1">
+  <div class="container">
+    <div class="section-intro">
+      <h2>Abstract</h2>
+      <div class="prose">
+        <p>Large language models (LLMs) have significantly advanced natural language querying over relational databases, yet their ability to query time-series databases (TSDBs) remains largely unassessed. Existing benchmarks fail to adequately capture the non-unified query syntaxes, diverse application domains, and unique time-specific query intents inherent to TSDBs. To address this gap, we introduce TQTS-Bench, a multi-syntax benchmark for evaluating text-to-query capabilities over TSDBs. TQTS-Bench contains 6,125 high-quality question–answering (QA) pairs spanning 97 TSDBs, 23 distinct query syntaxes, 22 application domains, and 4 types of time-specific query intents. It is constructed through a human-centric AI-assisted workflow, where all QA pairs are carefully reviewed and revised by domain experts to ensure quality and correctness.</p>
+        <p>Extensive evaluations of advanced LLMs and state-of-the-art text-to-query methods reveal challenges in querying TSDBs. Even the best-performing model evaluated, Claude-Opus-5, achieves only 48.98% execution accuracy, while humans reach 87.34%. Error analysis reveals that this performance gap mainly stems from the heterogeneous query syntaxes across different TSDBs, misinterpretation of time-specific intents, and incorrect schema linking. These findings highlight new opportunities to narrow the gap between current LLM capabilities and the requirements of TSDB queries in real-world applications. The benchmark is available at: <a href="https://anonymous.4open.science/r/TQTS-Bench-00CD" target="_blank" rel="noopener noreferrer">https://anonymous.4open.science/r/TQTS-Bench-00CD</a>.</p>
+      </div>
+    </div>
+    <a class="figure-link" href="figure-1.png" target="_blank" rel="noopener noreferrer" aria-label="View the benchmark overview at full size"><img class="research-figure" src="figure-1.png" width="2400" height="970" alt="Relational and time-series databases differ in query syntaxes, application domains, and time-specific query intents." loading="lazy"></a>
+  </div>
+</section>
+<section class="section" id="supported-tsdbs">
+  <div class="container">
+    <div class="section-intro">
+      <h2>Supported TSDBs</h2>
+      <div class="prose"><p>TQTS-Bench brings together 23 representative TSDB management systems, selected for their popularity and accessibility. We collect real-world datasets from diverse application scenarios, inspect their authenticity and schema complexity, and select 97 representative datasets to deploy in their corresponding systems.</p></div>
+    </div>
+    <div class="database-grid">
+      <a class="database-card" href="https://www.influxdata.com/" target="_blank" rel="noopener noreferrer" aria-label="InfluxDB 2 / 3 official website or documentation, 17 TSDBs"><span class="database-logo"><img src="influxdb.png" alt="" width="50" height="50" loading="lazy"></span><span>InfluxDB 2 / 3</span></a>
+      <a class="database-card" href="https://prometheus.io/" target="_blank" rel="noopener noreferrer" aria-label="Prometheus official website or documentation, 13 TSDBs"><span class="database-logo"><img src="prometheus.png" alt="" width="50" height="50" loading="lazy"></span><span>Prometheus</span></a>
+      <a class="database-card" href="https://www.timescale.com/" target="_blank" rel="noopener noreferrer" aria-label="TimescaleDB official website or documentation, 8 TSDBs"><span class="database-logo"><img src="timescaledb.png" alt="" width="50" height="50" loading="lazy"></span><span>TimescaleDB</span></a>
+      <a class="database-card" href="https://www.dolphindb.com/" target="_blank" rel="noopener noreferrer" aria-label="DolphinDB official website or documentation, 5 TSDBs"><span class="database-logo"><img src="dolphindb.png" alt="" width="50" height="50" loading="lazy"></span><span>DolphinDB</span></a>
+      <a class="database-card" href="https://druid.apache.org/" target="_blank" rel="noopener noreferrer" aria-label="Apache Druid official website or documentation, 4 TSDBs"><span class="database-logo"><img src="druid.png" alt="" width="50" height="50" loading="lazy"></span><span>Apache Druid</span></a>
+      <a class="database-card" href="https://questdb.com/" target="_blank" rel="noopener noreferrer" aria-label="QuestDB official website or documentation, 5 TSDBs"><span class="database-logo"><img src="questdb.png" alt="" width="50" height="50" loading="lazy"></span><span>QuestDB</span></a>
+      <a class="database-card" href="https://tdengine.com/" target="_blank" rel="noopener noreferrer" aria-label="TDengine official website or documentation, 4 TSDBs"><span class="database-logo"><img src="tdengine.png" alt="" width="50" height="50" loading="lazy"></span><span>TDengine</span></a>
+      <a class="database-card" href="https://iotdb.apache.org/" target="_blank" rel="noopener noreferrer" aria-label="Apache IoTDB official website or documentation, 4 TSDBs"><span class="database-logo"><img src="iotdb.png" alt="" width="50" height="50" loading="lazy"></span><span>Apache IoTDB</span></a>
+      <a class="database-card" href="https://victoriametrics.com/" target="_blank" rel="noopener noreferrer" aria-label="VictoriaMetrics official website or documentation, 3 TSDBs"><span class="database-logo"><img src="victoriametrics.png" alt="" width="50" height="50" loading="lazy"></span><span>VictoriaMetrics</span></a>
+      <a class="database-card" href="https://basekick.net/" target="_blank" rel="noopener noreferrer" aria-label="Arc official website or documentation, 2 TSDBs"><span class="database-logo"><img src="arc.svg" alt="" width="50" height="50" loading="lazy"></span><span>Arc</span></a>
+      <a class="database-card" href="https://griddb.net/en/" target="_blank" rel="noopener noreferrer" aria-label="GridDB official website or documentation, 4 TSDBs"><span class="database-logo"><img src="griddb.png" alt="" width="50" height="50" loading="lazy"></span><span>GridDB</span></a>
+      <a class="database-card" href="https://m3db.io/" target="_blank" rel="noopener noreferrer" aria-label="M3DB official website or documentation, 1 TSDB"><span class="database-logo"><img src="m3db.png" alt="" width="50" height="50" loading="lazy"></span><span>M3DB</span></a>
+      <a class="database-card" href="https://cratedb.com/" target="_blank" rel="noopener noreferrer" aria-label="CrateDB official website or documentation, 4 TSDBs"><span class="database-logo"><img src="cratedb.png" alt="" width="50" height="50" loading="lazy"></span><span>CrateDB</span></a>
+      <a class="database-card" href="https://www.cnosdb.com/" target="_blank" rel="noopener noreferrer" aria-label="CnosDB official website or documentation, 3 TSDBs"><span class="database-logo"><img src="cnosdb.png" alt="" width="50" height="50" loading="lazy"></span><span>CnosDB</span></a>
+      <a class="database-card" href="https://arcadedb.com/" target="_blank" rel="noopener noreferrer" aria-label="ArcadeDB official website or documentation, 1 TSDB"><span class="database-logo"><img src="arcadedb.png" alt="" width="50" height="50" loading="lazy"></span><span>ArcadeDB</span></a>
+      <a class="database-card" href="https://greptime.com/" target="_blank" rel="noopener noreferrer" aria-label="GreptimeDB official website or documentation, 1 TSDB"><span class="database-logo"><img src="greptimedb.png" alt="" width="50" height="50" loading="lazy"></span><span>GreptimeDB</span></a>
+      <a class="database-card" href="https://www.ibm.com/docs/en/db2-event-store/2.0.0" target="_blank" rel="noopener noreferrer" aria-label="IBM Db2 Event Store official website or documentation, 4 TSDBs"><span class="database-logo"><img src="ibm.png" alt="" width="50" height="50" loading="lazy"></span><span>IBM Db2 Event Store</span></a>
+      <a class="database-card" href="https://docs.riak.com/riak/ts/1.5.2/" target="_blank" rel="noopener noreferrer" aria-label="Riak TS official website or documentation, 2 TSDBs"><span class="database-logo"><img src="riak.png" alt="" width="50" height="50" loading="lazy"></span><span>Riak TS</span></a>
+      <a class="database-card" href="https://bangdb.com/" target="_blank" rel="noopener noreferrer" aria-label="BangDB official website or documentation, 3 TSDBs"><span class="database-logo"><img src="bangdb.png" alt="" width="50" height="50" loading="lazy"></span><span>BangDB</span></a>
+      <a class="database-card" href="https://www.machbase.com/" target="_blank" rel="noopener noreferrer" aria-label="Machbase Neo official website or documentation, 5 TSDBs"><span class="database-logo"><img src="machbase.png" alt="" width="50" height="50" loading="lazy"></span><span>Machbase Neo</span></a>
+      <a class="database-card" href="https://github.com/4paradigm/OpenMLDB" target="_blank" rel="noopener noreferrer" aria-label="OpenMLDB official website or documentation, 3 TSDBs"><span class="database-logo"><img src="openmldb.png" alt="" width="50" height="50" loading="lazy"></span><span>OpenMLDB</span></a>
+      <a class="database-card" href="https://opengemini.github.io/" target="_blank" rel="noopener noreferrer" aria-label="openGemini official website or documentation, 1 TSDB"><span class="database-logo"><img src="opengemini.png" alt="" width="50" height="50" loading="lazy"></span><span>openGemini</span></a>
+    </div>
+  </div>
+</section>
+<section class="section" id="pipeline">
+  <div class="container">
+    <div class="section-intro">
+      <h2>Pipeline</h2>
+      <div class="prose"><p>The construction of TQTS-Bench consists of two main steps: TSDB construction and QA construction and verification. The TSDB construction step collects and curates 97 high-quality TSDBs, and the QA construction and verification step constructs 6,125 QA pairs with a human-centric AI-assisted workflow.</p></div>
+    </div>
+    <a class="figure-link" href="pipeline.png" target="_blank" rel="noopener noreferrer" aria-label="View the construction pipeline at full size"><img class="research-figure" src="pipeline.png" width="2835" height="1171" loading="lazy" alt="Pipeline: select TSDB systems, collect 427 datasets and 1,405 seed QAs, curate 97 databases, identify nine intents, construct QA pairs with human-AI collaboration, and verify 6,125 pairs through independent review and adjudication."></a>
+    <div class="pipeline-copy">
+      <div><h3>TSDB construction</h3><p>We gather publicly available datasets from multiple real-world sources, including official websites, hosting platforms that export data from specific TSDBs, and datasets documented as being collected or stored using TSDBs. We manually inspect the candidate datasets based on data authenticity and schema complexity, and finally select 97 representative source datasets.</p></div>
+      <div><h3>QA construction and verification</h3><p>Two annotators independently hand-write queries based on the question, schema, and provided TSDB context. If both annotators obtain results consistent with the unverified answer and both determine that the question is answerable on the target TSDB, the QA pair is accepted as verified. Otherwise, the case is escalated to an adjudicator.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section experiment" id="experiment" aria-labelledby="experiment-title">
+  <div class="container">
+    <div class="section-intro">
+      <h2 id="experiment-title">Experiment</h2>
+      <p class="prose">Execution Accuracy (EX) measures whether a generated query produces the expected answer.</p>
+    </div>
     <div class="experiment-grid">
       <article class="experiment-column" aria-labelledby="experiment-models">
         <header><h3 id="experiment-models">Models</h3></header>
@@ -118,4 +189,10 @@
     </div>
   </div>
 </section>
-</main><footer class="site-footer container"><a class="footer-brand" href="index.html" aria-label="TQTS-Bench home"><span class="brand-tqts">tqts</span><span class="brand-bench">-bench</span></a><a href="submit.html">Submit a result</a></footer></body></html>
+</main>
+<footer class="site-footer container">
+  <a class="site-brand" href="#top"><img src="database.svg" alt="" width="16" height="16">TQTS-Bench</a>
+  <a href="submit.html">Submit a result</a>
+</footer>
+</body>
+</html>
