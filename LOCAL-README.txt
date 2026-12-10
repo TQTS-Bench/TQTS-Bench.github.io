@@ -36,7 +36,7 @@ New behavior
   Negative evidence checks are cached for seven days; changed versions are checked immediately.
   Complete scans record lastSuccessfulSync. Failures preserve confirmed records and the previous
   successful timestamp, expose failure status, and fail the scheduled job visibly.
-  Collection runs every Monday at 01:17 UTC (09:17 China time).
+  Collection runs daily at 01:17 UTC (09:17 China time).
   First live scan checked 12 candidate papers and confirmed 0 benchmark-linked papers.
 
 Coverage limits
