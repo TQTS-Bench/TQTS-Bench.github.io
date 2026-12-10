@@ -173,24 +173,42 @@
 
 .syntax-person {
   flex: 0 0 34px;
-  animation: syntax-hesitation 3.833s ease-in-out infinite both paused;
+  animation: syntax-hesitation 5.467s ease-in-out infinite both paused;
 }
 
 .syntax-playing .syntax-person { animation-play-state: running; }
 
 @keyframes syntax-hesitation {
-  0%, 25%, 100% { transform: rotate(0); }
-  42% { transform: rotate(-10deg); }
-  65% { transform: rotate(9deg); }
-  83% { transform: rotate(-5deg); }
+  0%, 18%, 70%, 100% { transform: rotate(0); }
+  29% { transform: rotate(-10deg); }
+  46% { transform: rotate(9deg); }
+  58% { transform: rotate(-5deg); }
 }
 
 .syntax-thought {
+  display: grid;
   padding: 4px 8px;
   border-radius: 8px;
   background: #efeafa;
   color: #55437d;
   font-weight: 620;
+}
+
+.syntax-thought > span { grid-area: 1 / 1; }
+.syntax-thought-typed { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .syntax-typing .syntax-thought-text { opacity: 0; }
+  .syntax-typing .syntax-thought-typed { display: block; }
+
+  .syntax-typing .syntax-thought-typed:not(.syntax-thought-complete)::after {
+    display: inline-block;
+    height: .9em;
+    margin-left: 1px;
+    border-right: 1px solid currentColor;
+    vertical-align: -.1em;
+    content: "";
+  }
 }
 
 .syntax-playback {
