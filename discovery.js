@@ -1,7 +1,7 @@
 window.TQTS_DISCOVERY = {
   "schemaVersion": 2,
-  "lastAttempt": "2026-12-15T20:17:59Z",
+  "lastAttempt": "2026-12-16T12:21:10Z",
   "lastAttemptStatus": "success",
-  "lastSuccessfulSync": "2026-12-15T20:17:59Z",
+  "lastSuccessfulSync": "2026-12-16T12:21:10Z",
   "papers": []
 };
